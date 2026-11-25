@@ -1,0 +1,17 @@
+﻿@page
+@model eCom.WebApp.Pages.Bags.IndexModel
+@{
+}
+
+
+
+
+
+@foreach (var bag in Model.Bags)
+{
+
+    <div class="bag-item">
+
+        <p>@bag.Description</p>
+    </div>
+}

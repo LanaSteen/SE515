@@ -11,6 +11,13 @@
     <Project Path="Infrastructure/Infrastructure.csproj" Id="d87d0ac7-fb55-477d-988e-1818aecf58ec" />
     <Project Path="UI/UI.csproj" Id="0d117b42-6b10-419d-9d28-4d6bff037b91" />
   </Folder>
+  <Folder Name="/ASP.RAZOR/">
+    <Project Path="eCom.Application/eCom.Application.csproj" Id="7205281d-32ce-4363-9b92-54f978550c6b" />
+    <Project Path="eCOM.Domain/eCOM.Domain.csproj" Id="ad234a76-057c-42a3-badc-4219743d61a0" />
+    <Project Path="eCom.infrastructure/eCom.infrastructure.csproj" Id="a840f9e8-9496-4f45-ba48-3a72ae1a4175" />
+    <Project Path="eCom.Tests/eCom.Tests.csproj" Id="8b6758f4-3b97-4b6a-b326-37bdc6983d2e" />
+    <Project Path="eCom.WebApp/eCom.WebApp.csproj" Id="979dd587-2f3d-4ebf-a6e6-0230333a442c" />
+  </Folder>
   <Folder Name="/EFcore/">
     <Project Path="HotelApp/HotelApp.csproj" Id="ac5e7ba2-eeb0-4a03-8ce6-b655fe99bae2" />
   </Folder>
