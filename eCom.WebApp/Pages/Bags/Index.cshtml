@@ -1,17 +1,34 @@
 ﻿@page
 @model eCom.WebApp.Pages.Bags.IndexModel
 @{
+    ViewData["Title"] = "Bags";
 }
 
 
 
+<a asp-page="/Bags/Create" class="btn btn-primary">Create New Bag</a>
 
 
-@foreach (var bag in Model.Bags)
-{
+<table class="table">
+    <thead>
+        <tr>
+            <th>Description</th>
+            <th>Product Code</th>
+            <th>Color</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var bag in Model.Bags)
+        {
 
-    <div class="bag-item">
+ 
+            <tr>
+                <td>@bag.Description</td>
+                <td>@bag.ProductCode</td>
+                <td>@bag.Color</td>
+            </tr>
 
-        <p>@bag.Description</p>
-    </div>
-}
+        }
+
+    </tbody>
+</table>

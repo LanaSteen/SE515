@@ -7,6 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\FitZone.Application\FitZone.Application.csproj" />
     <ProjectReference Include="..\FitZone.Domain\FitZone.Domain.csproj" />
     <ProjectReference Include="..\FitZone.Infrastructure\FitZone.Infrastructure.csproj" />

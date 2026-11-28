@@ -1,4 +1,9 @@
+using eCom.Application.Services.Implementations;
+using eCom.Application.Services.Interfaces;
+using eCom.Domain.Interfaces;
 using eCom.infrastructure.Data;
+using eCom.infrastructure.Repositories;
+using eCOM.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace eCom.WebApp
@@ -25,6 +30,19 @@ namespace eCom.WebApp
 				options.UseSqlServer(
 				builder.Configuration.GetConnectionString("DefaultConnection")
 				));
+
+			builder.Services.AddScoped<IBagRepository, BagRepository>();
+
+			builder.Services.AddScoped<IBagService, BagService>();
+			builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+
+
+			//builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+
+			//builder.Services.AddTransient<IBagRepository, BagRepository>();
+
+
 
 
 			var app = builder.Build();

@@ -9,11 +9,12 @@ namespace eCOM.Domain.Models.Entities
 	{
 		public int Id { get; set; }
 
-		[Required]
+		[Required ]
 
 		public string  ProductCode{ get; set; }
 
-		[MinLength(5)]
+		[MinLength(5)] 
+
 
 		public string Description { get; set; }
 
