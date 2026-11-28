@@ -29,6 +29,9 @@ namespace eCom.infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Color")
                         .HasColumnType("int");
 
@@ -42,7 +45,46 @@ namespace eCom.infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Bags");
+                });
+
+            modelBuilder.Entity("eCOM.Domain.Models.Entities.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("eCOM.Domain.Models.Entities.Bag", b =>
+                {
+                    b.HasOne("eCOM.Domain.Models.Entities.Category", "Category")
+                        .WithMany("Bags")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("eCOM.Domain.Models.Entities.Category", b =>
+                {
+                    b.Navigation("Bags");
                 });
 #pragma warning restore 612, 618
         }

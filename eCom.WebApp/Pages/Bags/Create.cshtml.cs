@@ -11,10 +11,12 @@ namespace eCom.WebApp.Pages.Bags
 
 
         private readonly IBagService _bagService;
+		private readonly ICategoryService _categoryService;
 
-        public CreateModel(IBagService bagService)
+		public CreateModel(IBagService bagService, ICategoryService categoryService)
 		{
 			_bagService = bagService;
+			_categoryService = categoryService;
 		}
 
 
@@ -45,6 +47,23 @@ namespace eCom.WebApp.Pages.Bags
 
 		public void OnGet()
         {
-        }
-    }
+			GetCategories();
+
+		}
+
+		public List<Category> Categories { get; set; } = new List<Category>();
+	    public List<SelectListItem> CategoryOptions { get; set; } = new List<SelectListItem>();
+
+		private List<Category> GetCategories()
+		{
+			CategoryOptions = _categoryService.GetAllCategories().Select(c => new SelectListItem 
+				 {
+					 Text = $"{c.Name} - {c.Description}",
+					 Value = c.Id.ToString()
+				 }).ToList();
+
+			return Categories;
+		}
+
+	}
 }

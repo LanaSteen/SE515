@@ -32,9 +32,13 @@ namespace eCom.WebApp
 				));
 
 			builder.Services.AddScoped<IBagRepository, BagRepository>();
-
 			builder.Services.AddScoped<IBagService, BagService>();
+			builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+			builder.Services.AddScoped<ICategoryService, CategoryService>();
+
 			builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+
 
 
 

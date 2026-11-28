@@ -42,6 +42,11 @@ namespace eCom.Application.Services.Implementations
 			return _bagRepository.GetAllBags();
 		}
 
+		public List<Bag> GetAllBagsWithCategory()
+		{
+			return _bagRepository.GetAllBagsWithCategory();
+		}
+
 		public Bag GetBagById(int id)
 		{
 			return _bagRepository.GetBagById(id);

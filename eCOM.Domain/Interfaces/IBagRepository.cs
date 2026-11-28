@@ -17,5 +17,6 @@ namespace eCOM.Domain.Interfaces
 		public void UpdateBag(Bag bag);
 
 		public void DeleteBag(int id);
+		public List<Bag> GetAllBagsWithCategory();
 	}
 }

@@ -14,6 +14,6 @@ namespace eCom.Application.Services.Interfaces
 		Bag GetBagById(int id);
 		void UpdateBag(Bag bag);
 		void DeleteBag(int id);
-
+		List<Bag> GetAllBagsWithCategory();
 	}
 }

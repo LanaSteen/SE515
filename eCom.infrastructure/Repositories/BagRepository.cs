@@ -1,6 +1,7 @@
 ﻿using eCom.infrastructure.Data;
 using eCOM.Domain.Interfaces;
 using eCOM.Domain.Models.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -35,7 +36,14 @@ namespace eCom.infrastructure.Repositories
 			return bags;
 		}
 
-	    public 	Bag GetBagById(int id)
+		public List<Bag> GetAllBagsWithCategory()
+		{
+			var bags = _context.Bags.Include(b => b.Category).ToList();
+
+			return bags;
+		}
+
+		public 	Bag GetBagById(int id)
 		{
 			var existingBag = _context.Bags.Find(id);
 			return existingBag;

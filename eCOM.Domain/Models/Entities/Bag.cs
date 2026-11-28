@@ -19,6 +19,10 @@ namespace eCOM.Domain.Models.Entities
 		public string Description { get; set; }
 
 		public Color Color { get; set; }
+
+		public int CategoryId { get; set; }
+
+		public Category Category { get; set; }
 	}
 
 

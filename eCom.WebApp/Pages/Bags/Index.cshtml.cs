@@ -18,9 +18,10 @@ namespace eCom.WebApp.Pages.Bags
 
 		public IActionResult OnGet()
         {
-			Bags =  _bagService.GetAllBags();
+			//Bags =  _bagService.GetAllBags();
+            Bags = _bagService.GetAllBagsWithCategory();
 
-            return Page();
+			return Page();
 
 		}
     }
