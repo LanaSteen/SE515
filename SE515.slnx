@@ -16,6 +16,7 @@
     <Project Path="eCOM.Domain/eCOM.Domain.csproj" Id="ad234a76-057c-42a3-badc-4219743d61a0" />
     <Project Path="eCom.infrastructure/eCom.infrastructure.csproj" Id="a840f9e8-9496-4f45-ba48-3a72ae1a4175" />
     <Project Path="eCom.Tests/eCom.Tests.csproj" Id="8b6758f4-3b97-4b6a-b326-37bdc6983d2e" />
+    <Project Path="eCom.WebAPI/eCom.WebAPI.csproj" Id="da959337-9036-4cd7-b771-60773429431a" />
     <Project Path="eCom.WebApp/eCom.WebApp.csproj" Id="979dd587-2f3d-4ebf-a6e6-0230333a442c" />
   </Folder>
   <Folder Name="/EFcore/">
