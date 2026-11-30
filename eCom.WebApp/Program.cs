@@ -1,9 +1,12 @@
 using eCom.Application.Services.Implementations;
 using eCom.Application.Services.Interfaces;
+using eCom.Application.Validators;
 using eCom.Domain.Interfaces;
 using eCom.infrastructure.Data;
 using eCom.infrastructure.Repositories;
 using eCOM.Domain.Interfaces;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace eCom.WebApp
@@ -19,12 +22,24 @@ namespace eCom.WebApp
 
 
 
+			/////////////// for fluent validation +++ 
+			// 1. ვალიდატორების რეგისტრაცია Assembly-დან
+			builder.Services.AddValidatorsFromAssemblyContaining<BagValidator>();
+			// 2. ModelState-თან დაკავშირება (რომ OnPost-ში ModelState.IsValid-მა შეამოწმოს FluentValidation წესები)
+			builder.Services.AddFluentValidationAutoValidation();
+			builder.Services.AddFluentValidationClientsideAdapters();
+			/////////////// 
+
+
 
 			//builder.Services.AddDbContext<eComDbContext>(options =>
 			//options.UseSqlServer(
 			//	"Server=LAPTOP-HE9JLDVE;Database=eComAppDb;Trusted_Connection=True;TrustServerCertificate=True;"
 			//));
 
+
+
+			//////// our services and context +++ 
 
 			builder.Services.AddDbContext<eComDbContext>(options =>
 				options.UseSqlServer(
@@ -39,7 +54,7 @@ namespace eCom.WebApp
 			builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 
-
+			///////////////////////  
 
 
 			//builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();

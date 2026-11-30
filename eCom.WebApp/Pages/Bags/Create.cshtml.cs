@@ -1,5 +1,6 @@
 using eCom.Application.Services.Interfaces;
 using eCOM.Domain.Models.Entities;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -12,11 +13,13 @@ namespace eCom.WebApp.Pages.Bags
 
         private readonly IBagService _bagService;
 		private readonly ICategoryService _categoryService;
+		private readonly IValidator<Bag> _bagValidator;
 
-		public CreateModel(IBagService bagService, ICategoryService categoryService)
+		public CreateModel(IBagService bagService, ICategoryService categoryService, IValidator<Bag> bagValidator)
 		{
 			_bagService = bagService;
 			_categoryService = categoryService;
+			_bagValidator = bagValidator;
 		}
 
 
@@ -33,17 +36,41 @@ namespace eCom.WebApp.Pages.Bags
         public Bag Bag { get; set; } = new Bag();
 
 
-        public IActionResult OnPost()
-		{
+		//      public IActionResult OnPost()
+		//{
 
-			if (!ModelState.IsValid)
+		//	if (!ModelState.IsValid)
+		//	{
+		//		return Page();
+		//	}
+
+		//	_bagService.AddBag(Bag);
+		//	return RedirectToPage("./Index");
+		//}
+
+
+		public IActionResult OnPost()
+		{
+			var validationResult = _bagValidator.Validate(Bag);
+
+			if (!validationResult.IsValid)
 			{
+
+				foreach (var item in validationResult.Errors)
+				{
+					ModelState.AddModelError($"Bag {item.PropertyName}", item.ErrorMessage);
+				}
+
 				return Page();
 			}
 
 			_bagService.AddBag(Bag);
 			return RedirectToPage("./Index");
 		}
+
+
+	
+
 
 		public void OnGet()
         {
