@@ -1,8 +1,10 @@
-﻿
+﻿using AutoMapper;
 using eCom.Application.Services.Interfaces;
 using eCom.Domain.Interfaces;
 using eCOM.Domain.Interfaces;
+using eCOM.Domain.Models.DTOs;
 using eCOM.Domain.Models.Entities;
+//using AutoMapper;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,20 +16,24 @@ namespace eCom.Application.Services.Implementations
 
 		private readonly IBagRepository _bagRepository;
 		private readonly IUnitOfWork _unitOfWork;
+		private readonly IMapper _mapper;
 
-		public BagService(IBagRepository bagRepository, IUnitOfWork unitOfWork)
+		public BagService(IBagRepository bagRepository, IUnitOfWork unitOfWork, IMapper mapper)
 		{
 			_bagRepository = bagRepository;
 			_unitOfWork = unitOfWork;
+			_mapper = mapper;
 		}
 
-		public void AddBag(Bag bag)
+		public void AddBag(CreateBagDTO bag)
 		{
 			if (bag == null)
 			{
 				throw new ArgumentNullException(nameof(bag));	
 			}
-			_bagRepository.AddBag(bag);
+
+
+			_bagRepository.AddBag(_mapper.Map<Bag>(bag));
 			_unitOfWork.SaveChanges();
 		}
 
@@ -37,28 +43,35 @@ namespace eCom.Application.Services.Implementations
 			_unitOfWork.SaveChanges();
 		}
 
-		public List<Bag> GetAllBags()
+		public List<BagDTO> GetAllBags()
 		{
-			return _bagRepository.GetAllBags();
+			var bags = _bagRepository.GetAllBags().Select(p=>_mapper.Map<BagDTO>(p)).ToList();
+
+			return bags;
 		}
 
-		public List<Bag> GetAllBagsWithCategory()
+		public List<BagDTO> GetAllBagsWithCategory()
 		{
-			return _bagRepository.GetAllBagsWithCategory();
+			var bags = _bagRepository.GetAllBagsWithCategory().Select(p=>_mapper.Map<BagDTO>(p)).ToList();
+
+			return bags;
 		}
 
-		public Bag GetBagById(int id)
+		public BagDTO GetBagById(int id)
 		{
-			return _bagRepository.GetBagById(id);
+			var bag = _bagRepository.GetBagById(id);
+			return _mapper.Map<BagDTO>(bag);
 		}
 
-		public void UpdateBag(Bag bag)
+		public void UpdateBag(UpdateBagDTO bag)
 		{
 			if (bag == null)
 			{
 				throw new ArgumentNullException(nameof(bag));
 			}
-			_bagRepository.UpdateBag(bag);
+
+			var bagDTO = _mapper.Map<Bag>(bag);
+			_bagRepository.UpdateBag(bagDTO);
 			_unitOfWork.SaveChanges();
 		}
 	}

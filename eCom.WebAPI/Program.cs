@@ -1,4 +1,5 @@
 
+using eCom.Application.Profiles;
 using eCom.Application.Services.Implementations;
 using eCom.Application.Services.Interfaces;
 using eCom.Application.Validators;
@@ -9,6 +10,7 @@ using eCOM.Domain.Interfaces;
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 namespace eCom.WebAPI
 {
@@ -24,11 +26,13 @@ namespace eCom.WebAPI
 
 
 			//// for swagger 500 cyrcular error
-			builder.Services.AddControllers()
-				.AddJsonOptions(options =>
-				{
-					options.JsonSerializerOptions.PropertyNamingPolicy = null;
-				});
+			builder.Services.AddControllers();
+			//	.AddJsonOptions(options =>
+			//	{
+			//		options.JsonSerializerOptions.PropertyNamingPolicy = null;
+			//		options.JsonSerializerOptions.ReferenceHandler =
+			//			ReferenceHandler.IgnoreCycles;
+			//	});
 			////////
 
 
@@ -73,6 +77,9 @@ namespace eCom.WebAPI
 			builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 			builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+			 
+			builder.Services.AddAutoMapper(x=>x.AddProfile<BagProfile>());
+
 
 
 			///////////////////////  

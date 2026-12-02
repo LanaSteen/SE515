@@ -1,4 +1,5 @@
-﻿using eCOM.Domain.Models.Entities;
+﻿using eCOM.Domain.Models.DTOs;
+using eCOM.Domain.Models.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,11 +10,11 @@ namespace eCom.Application.Services.Interfaces
 	{
 
 		
-		void AddBag(Bag bag);
-		List<Bag> GetAllBags();
-		Bag GetBagById(int id);
-		void UpdateBag(Bag bag);
+		void AddBag(CreateBagDTO bag);
+		List<BagDTO> GetAllBags();
+		BagDTO GetBagById(int id);
+		void UpdateBag(UpdateBagDTO bag);
 		void DeleteBag(int id);
-		List<Bag> GetAllBagsWithCategory();
+		List<BagDTO> GetAllBagsWithCategory();
 	}
 }
